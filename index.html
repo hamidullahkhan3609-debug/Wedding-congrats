@@ -7,9 +7,29 @@
     body {
       margin: 0;
       font-family: 'Great Vibes', cursive;
-      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      background: radial-gradient(circle at top, #ffe6f0, #ffd1dc, #ffc0cb);
       overflow: hidden;
       text-align: center;
+    }
+
+    /* Fairy Lights */
+    .lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.8) 42px
+      );
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
     }
 
     /* Wedding Door */
@@ -17,25 +37,27 @@
       position: relative;
       width: 350px;
       height: 500px;
-      margin: 100px auto;
+      margin: 120px auto;
       perspective: 1000px;
+      z-index: 5;
     }
     .door {
       width: 100%;
       height: 100%;
-      background: url('https://i.ibb.co/vVFtjHr/golden-door.jpg') center/cover;
+      background: url('https://i.ibb.co/pnrdLnH/wedding-door.jpg') center/cover no-repeat;
       border-radius: 15px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
       transform-style: preserve-3d;
       transition: transform 2s ease;
       position: relative;
+      border: 6px solid gold;
     }
     .door.open {
       transform: rotateY(-120deg);
     }
     .open-btn {
       position: absolute;
-      bottom: -60px;
+      bottom: -70px;
       left: 50%;
       transform: translateX(-50%);
       padding: 15px 30px;
@@ -45,26 +67,27 @@
       border: none;
       border-radius: 30px;
       cursor: pointer;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
     }
 
     /* Message Card */
     .card {
       display: none;
-      width: 70%;
-      max-width: 600px;
+      width: 75%;
+      max-width: 650px;
       margin: 40px auto;
-      padding: 30px;
+      padding: 40px;
       background: white;
-      border: 5px double gold;
-      border-radius: 20px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      border: 6px double gold;
+      border-radius: 25px;
+      box-shadow: 0 12px 45px rgba(0,0,0,0.25);
       animation: fadeIn 2s ease forwards;
     }
     .card h1 {
       font-family: 'Great Vibes', cursive;
-      font-size: 40px;
+      font-size: 42px;
       color: #d63384;
+      margin-bottom: 20px;
     }
     .card p {
       font-size: 20px;
@@ -74,7 +97,7 @@
 
     /* Reveal Button */
     .reveal-btn {
-      margin-top: 20px;
+      margin-top: 25px;
       padding: 12px 25px;
       background: #ff85a1;
       border: none;
@@ -88,7 +111,7 @@
     /* Signature */
     .signature {
       display: none;
-      margin-top: 20px;
+      margin-top: 25px;
       font-size: 22px;
       font-family: 'Dancing Script', cursive;
       color: #222;
@@ -115,15 +138,43 @@
       height: 12px;
       top: -10px;
       animation: fall linear forwards;
+      z-index: 10;
     }
     @keyframes fall {
       to {
         transform: translateY(110vh) rotate(360deg);
       }
     }
+
+    /* Balloons */
+    .balloon {
+      position: fixed;
+      bottom: -120px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      animation: floatUp 8s linear infinite;
+      z-index: 1;
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      top: 75px;
+      left: 50%;
+      width: 2px;
+      height: 50px;
+      background: #444;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0deg);}
+      to { transform: translateY(-120vh) rotate(360deg);}
+    }
   </style>
 </head>
 <body>
+
+  <!-- Fairy Lights -->
+  <div class="lights"></div>
 
   <!-- Door -->
   <div class="door-container">
@@ -166,6 +217,19 @@
         setTimeout(() => confetti.remove(), 5000);
       }
     }
+
+    // Floating Balloons
+    function launchBalloons() {
+      setInterval(() => {
+        let b = document.createElement("div");
+        b.classList.add("balloon");
+        b.style.left = Math.random() * window.innerWidth + "px";
+        b.style.background = "radial-gradient(circle at 30% 30%, hsl(" + Math.random()*360 + ",100%,70%), hsl(" + Math.random()*360 + ",100%,50%))";
+        document.body.appendChild(b);
+        setTimeout(()=> b.remove(), 8000);
+      }, 1200);
+    }
+    launchBalloons();
   </script>
 
 </body>
