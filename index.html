@@ -5,84 +5,116 @@
   <title>Congratulations Hayat Ullah Khan</title>
   <style>
     body {
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      background: #fff0f5;
       margin: 0;
-      padding: 0;
+      font-family: 'Great Vibes', cursive;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
       overflow: hidden;
       text-align: center;
     }
-    .door {
+
+    /* Wedding Door */
+    .door-container {
       position: relative;
-      width: 300px;
-      height: 450px;
-      margin: 80px auto;
-      background: #ffccd5;
-      border: 5px solid #ff4d6d;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-      overflow: hidden;
+      width: 350px;
+      height: 500px;
+      margin: 100px auto;
+      perspective: 1000px;
     }
-    .balloons {
-      position: absolute;
+    .door {
       width: 100%;
       height: 100%;
-      background: url('https://i.ibb.co/ZB4mRRY/balloons.png') center/cover no-repeat;
+      background: url('https://i.ibb.co/vVFtjHr/golden-door.jpg') center/cover;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transform-style: preserve-3d;
+      transition: transform 2s ease;
+      position: relative;
+    }
+    .door.open {
+      transform: rotateY(-120deg);
     }
     .open-btn {
       position: absolute;
-      bottom: 20px;
+      bottom: -60px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 12px 25px;
-      background: #ff4d6d;
+      padding: 15px 30px;
+      background: #d63384;
       color: white;
+      font-size: 18px;
       border: none;
-      border-radius: 8px;
-      font-size: 16px;
+      border-radius: 30px;
       cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
     }
-    .message-box {
+
+    /* Message Card */
+    .card {
       display: none;
-      text-align: center;
-      margin-top: 50px;
-      animation: fadeIn 1s ease-in;
+      width: 70%;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border: 5px double gold;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease forwards;
     }
-    .message-box h2 {
-      font-size: 28px;
+    .card h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 40px;
       color: #d63384;
     }
-    .message-box p {
-      font-size: 18px;
+    .card p {
+      font-size: 20px;
+      font-family: 'Segoe UI', sans-serif;
       color: #444;
     }
+
+    /* Reveal Button */
     .reveal-btn {
-      margin-top: 25px;
-      padding: 10px 20px;
-      font-size: 15px;
+      margin-top: 20px;
+      padding: 12px 25px;
       background: #ff85a1;
-      color: white;
       border: none;
-      border-radius: 6px;
+      color: white;
+      border-radius: 25px;
+      font-size: 16px;
       cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
     }
+
+    /* Signature */
     .signature {
       display: none;
       margin-top: 20px;
-      font-size: 18px;
-      font-style: italic;
+      font-size: 22px;
+      font-family: 'Dancing Script', cursive;
       color: #222;
+      animation: handwriting 3s steps(30) forwards;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid #222;
     }
+
+    /* Animations */
     @keyframes fadeIn {
-      from {opacity: 0;}
-      to {opacity: 1;}
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
     }
+    @keyframes handwriting {
+      from {width: 0;}
+      to {width: 100%;}
+    }
+
+    /* Confetti */
     .confetti {
       position: fixed;
-      width: 10px;
-      height: 10px;
+      width: 12px;
+      height: 12px;
       top: -10px;
-      animation: fall 3s linear infinite;
+      animation: fall linear forwards;
     }
     @keyframes fall {
       to {
@@ -94,38 +126,44 @@
 <body>
 
   <!-- Door -->
-  <div class="door" id="door">
-    <div class="balloons"></div>
-    <button class="open-btn" onclick="openDoor()">Open</button>
+  <div class="door-container">
+    <div class="door" id="door"></div>
+    <button class="open-btn" onclick="openDoor()">Open to See Surprise</button>
   </div>
 
-  <!-- Message -->
-  <div class="message-box" id="messageBox">
-    <h2>🎉 Congratulations Hayat Ullah Khan 💕</h2>
-    <p>May your marriage be filled with love, laughter, and endless blessings. Wishing you a joyful journey ahead!</p>
+  <!-- Message Card -->
+  <div class="card" id="card">
+    <h1>🎊 Congratulations Hayat Ullah Khan 🎉</h1>
+    <p>May your wedding be filled with love, laughter, and lifelong happiness.  
+       May this be the start of a beautiful journey together ❤️</p>
     <button class="reveal-btn" onclick="showSignature()">See who sent this</button>
-    <div class="signature" id="signature">💌 With love, from your loving CZN <b>Hamid Ullah Khan</b></div>
+    <div class="signature" id="signature">💌 With love, from Hamid Ullah Khan</div>
   </div>
 
   <script>
     function openDoor() {
-      document.getElementById("door").style.display = "none";
-      document.getElementById("messageBox").style.display = "block";
-      launchConfetti();
+      let door = document.getElementById("door");
+      door.classList.add("open");
+      setTimeout(() => {
+        document.getElementById("card").style.display = "block";
+        launchConfetti();
+      }, 2000);
     }
+
     function showSignature() {
       document.getElementById("signature").style.display = "block";
     }
+
     function launchConfetti() {
-      for (let i = 0; i < 50; i++) {
+      for (let i = 0; i < 100; i++) {
         let confetti = document.createElement("div");
         confetti.classList.add("confetti");
         document.body.appendChild(confetti);
         confetti.style.left = Math.random() * window.innerWidth + "px";
         confetti.style.background = "hsl(" + Math.random() * 360 + ",100%,50%)";
-        confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+        confetti.style.animationDuration = (3 + Math.random() * 2) + "s";
         confetti.style.opacity = Math.random();
-        setTimeout(() => confetti.remove(), 4000);
+        setTimeout(() => confetti.remove(), 5000);
       }
     }
   </script>
